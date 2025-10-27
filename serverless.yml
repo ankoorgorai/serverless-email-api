@@ -1,0 +1,23 @@
+service: serverless-email-api
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+
+  send:
+    handler: handler.send
+    events:
+      - http:
+          path: send
+          method: post
+
+plugins:
+  - serverless-offline
+
+
+custom:
+  serverless-offline:
+    httpPort: 3007      # HTTP endpoint for API
+    lambdaPort: 3009    # internal Lambda server
+
